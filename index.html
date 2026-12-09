@@ -774,12 +774,13 @@ function renderWishList() {
   var html = '';
   for (var i = 0; i < wishes.length; i++) {
     var item = wishes[i];
+    var safeId = String(item.id).replace(/[^a-zA-Z0-9_-]/g, '');
     html += '<div class="wish-item">';
     html += '  <div class="wish-item-head">';
     html += '    <span class="wish-sender">✦ ' + escapeHtml(item.sender) + '</span>';
     html += '    <span class="wish-meta">';
     html += '      <span class="wish-time">' + escapeHtml(item.time || '') + '</span>';
-    html += '      <button type="button" class="btn-delete-item" onclick="deleteWish('' + escapeHtml(item.id) + '')">Xóa</button>';
+    html += '      <button type="button" class="btn-delete-item" data-id="' + safeId + '" onclick="deleteWish(this.getAttribute(\'data-id\'))">Xóa</button>';
     html += '    </span>';
     html += '  </div>';
     if (item.message) {
